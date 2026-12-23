@@ -27,11 +27,11 @@
           "language_switch_trigger": "requested_or_auto_detected",
           "languages": {
             "en": {
-              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3"}, "stream": true, "buffer_size": 120, "speed": 0.75}
+              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3"}, "stream": true, "buffer_size": 120, "speed": 0.9}
             },
             "hi": {
               "transcriber": {"provider": "sarvam", "model": "saaras:v4", "language": "hi"},
-              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3"}, "stream": true, "buffer_size": 120, "speed": 0.75}
+              "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3"}, "stream": true, "buffer_size": 120, "speed": 0.9}
             }
           }
         },
