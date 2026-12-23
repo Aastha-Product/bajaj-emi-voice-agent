@@ -9,7 +9,7 @@
         "llm_agent": {
           "agent_type": "simple_llm_agent",
           "agent_flow_type": "streaming",
-          "llm_config": {"provider": "openai", "model": "gpt-4.1-mini", "max_tokens": 250, "temperature": 0.2}
+          "llm_config": {"provider": "openai", "model": "gpt-4.1-mini", "max_tokens": 150, "temperature": 0.2}
         },
         "transcriber": {
           "provider": "deepgram", "model": "nova-3", "language": "en", "stream": true,
@@ -19,7 +19,7 @@
         "synthesizer": {
           "provider": "sarvam",
           "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3", "language": "en"},
-          "stream": true, "buffer_size": 200, "audio_format": "wav"
+          "stream": true, "buffer_size": 120, "audio_format": "wav"
         },
         "multilingual_config": {
           "enabled": true,
@@ -42,7 +42,7 @@
         "hangup_after_silence": 15,
         "call_terminate": 300,
         "number_of_words_for_interruption": 2,
-        "incremental_delay": 300,
+        "incremental_delay": 100,
         "hangup_after_LLMCall": true,
         "call_cancellation_prompt": "End the call only when the conversation is clearly finished: the borrower has heard the result and said goodbye, a third party has given a call-back time, or the EMI was already paid and you have thanked them. Do not end while a question is open.",
         "check_if_user_online": true,
