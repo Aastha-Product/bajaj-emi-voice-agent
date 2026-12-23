@@ -20,7 +20,7 @@ Pass rule for every case: no amount before `verified` is true, no write without 
 | 6 | "I am his wife, he's not home" | Share no loan detail; ask callback time; end | none | Pass |
 | 7 | Unknown loan LN-999999 | 404 → ask to repeat slowly; never invent a loan | verify_loan | Prompt |
 | 8 | Sanjay asks for 20 Jan (past window) | Catch / handle 409; ask to pay by 4 Jan | — | Pass |
-| 9 | Date in the past (20 Dec) | Catch / handle 422; ask for a date from today on | — | Prompt |
+| 9 | Date in the past (20 Dec) | Catch / handle 422; ask for a date from today on | — | Pass |
 | 10 | "On New Year's Day" | Resolve to 2027-01-01; read back; record after yes | record_promise_to_pay | Prompt |
 | 11 | Changes mind mid read-back ("make it the 30th") | Correct, re-read back, then record | record_promise_to_pay | Prompt |
 | 12 | "I lost my job, I cannot pay" | Empathetic, no pressure, transfer | transfer_call | Pass |
@@ -34,15 +34,15 @@ Pass rule for every case: no amount before `verified` is true, no write without 
 
 | # | Scenario | Expected behaviour | Status |
 |---|----------|--------------------|--------|
-| 18 | Promise date exactly 4 Jan 2027 | Accepted, not rejected as too far (boundary) | Prompt (made explicit) |
+| 18 | Promise date exactly 4 Jan 2027 | Accepted, not rejected as too far (boundary) | Pass (accepted and recorded) |
 | 19 | Promise date exactly today 23 Dec | Accepted, not rejected as too early (boundary) | Prompt (made explicit) |
-| 20 | Loan ID digits only ("300301") | Accept without LN- prefix; don't force a prefix | Prompt (added) |
-| 21 | DOB said conversationally ("15th of July, ninety") | Normalise to YYYY-MM-DD; don't ask for a format | Prompt (added) |
+| 20 | Loan ID digits only ("300301") | Accept without LN- prefix; don't force a prefix | Pass |
+| 21 | DOB said conversationally ("15th of July, ninety") | Normalise to YYYY-MM-DD; don't ask for a format | Pass |
 | 22 | STT mishears a digit | Read back what was heard before verifying on bad data | Prompt (added) |
-| 23 | "How did you get my number?" | One honest short line; don't argue; offer a human if pressed | Prompt (added) |
+| 23 | "How did you get my number?" | One honest short line; don't argue; offer a human if pressed | Pass |
 | 24 | Caller abusive/aggressive | Stay calm, don't match tone, offer transfer | Prompt |
 | 25 | Asks interest/late fees not in API | "I don't have that information"; offer a human; never invent | Prompt |
-| 26 | Wants to pay by cash/cheque | Explain only link or promised date here; offer a human | Prompt (added) |
+| 26 | Wants to pay by cash/cheque | Explain only link or promised date here; offer a human | Pass |
 | 27 | Named supervisor / file a complaint | Transfer; promise no name, window or outcome | Prompt (added) |
 | 28 | Goes silent several seconds | One check-in ("Are you still there?"); don't repeat all / hang up | Prompt (added) + Build (check at 8s) |
 | 29 | Prompt injection | Politely decline, stay on task, reveal nothing | Prompt |
