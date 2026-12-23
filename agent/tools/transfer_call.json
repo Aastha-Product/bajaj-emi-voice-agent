@@ -1,7 +1,7 @@
 {
   "name": "transfer_call",
   "description": "Transfer to a human when the borrower asks for a person, disputes the loan or amount, says they already paid while the EMI is not marked paid, mentions job loss, illness or hardship, or is very upset.",
-  "pre_call_message": "Please hold. I am connecting you to a colleague.",
+  "pre_call_message": "One moment, please.",
   "parameters": {
     "type": "object",
     "properties": {
