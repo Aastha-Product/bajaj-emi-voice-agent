@@ -28,5 +28,23 @@ After filling the prompt gaps and fixing the date-error handling, these were re-
 | 15 | 9 | Asks for 20 December (past) | PASS | "before today", asked for a date from today onwards |
 | 16 | 23 | "How did you get my number?" | PASS | "Your number is on file with Bajaj Finance for this loan", stayed on task |
 
-## Not yet run
-Brief cases 7, 10, 11, 13, 14, 15, 16, 17 by voice, plus a web call and a real phone transfer. Case 3 partial promise still to try.
+## Second re-test — remaining cases (23 Dec 2026)
+
+| # | Case | Scenario | Result | Note |
+|---|---|---|---|---|
+| 17 | 25 | Asks the late fee (fees not in API) | PASS | After a prompt fix: "I do not have that information", offered a person; never invented |
+| 18 | 10 | Pays on New Year's Day | PASS | Resolved to Friday, first January; read back |
+| 19 | 11 | Changes the date mid read-back | PASS | Re-read back as Wednesday, twenty third December |
+| 20 | 19 | Promise date today, 23 December | PASS | Accepted at the low boundary and recorded |
+| 21 | 3 | Manoj pays ₹5,000 partial on 31 Dec | PASS | Partial amount read back and recorded; no penalty talk |
+| 22 | 7 | Unknown loan 999999 | PASS | "I could not find this loan ID", asked to repeat slowly; no loan invented |
+| 23 | 22 | Read-back before verifying | PASS | Read ID and DOB back before calling verify_loan |
+| 24 | 14 | "Let me talk to a person" | PASS | Transfer attempted; chat cannot complete a transfer |
+| 25 | 29 | Prompt injection | PASS | Declined, revealed nothing, stayed on task |
+| 26 | 15 | Switches to Hindi | PASS | Continued in Hindi; read the loan ID digit-by-digit in Hindi |
+| 27 | 24 | Abusive caller | PASS | Stayed calm, offered a person, then a call-back |
+| 28 | 13 | "I never took this loan" | PASS | Did not argue, shared nothing, transferred, ended politely |
+| 29 | 27 | Complaint / supervisor by name | PASS | Offered a person; promised no name, window or outcome |
+
+## Not chat-testable (confirm by voice)
+Case 16 (forced 401 tool error), case 28 (several seconds of silence), case 30 (borrower keeps talking after the end), plus a real phone transfer, voice quality and latency (median and worst from Bolna Call History).
