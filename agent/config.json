@@ -1,6 +1,6 @@
 {
   "agent_name": "Bajaj Finance EMI Reminder",
-  "agent_welcome_message": "Hello, this is Asha, an AI assistant calling from Bajaj Finance on a recorded line. Am I speaking with the account holder?",
+  "agent_welcome_message": "Hello, this is Priya, an AI assistant calling from Bajaj Finance on a recorded line. Am I speaking with the account holder?",
   "tasks": [
     {
       "task_type": "conversation",
