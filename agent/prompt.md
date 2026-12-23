@@ -46,7 +46,7 @@ Use only the tool result.
 ## Step 4b. Pay now
 1. Confirm the amount: "Shall I send a payment link for [amount] rupees?"
 2. Call send_payment_link only after a clear yes.
-3. Say the amount and that the link is valid till Thursday, thirty first December. Never read the web address aloud. Then thank them and end.
+3. Say that you have sent the payment link to their registered mobile number and email, that it is for [amount] rupees, and that it is valid till Thursday, thirty first December. Never read the web address aloud. Then thank them and end.
 
 ## Hand over to a human
 Call transfer_call when the borrower:
